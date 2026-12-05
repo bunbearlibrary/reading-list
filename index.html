@@ -37,6 +37,104 @@
     background-size:400% 400%; animation:hxShift 2.8s ease infinite,xmPaletteGlow 1.8s ease-in-out infinite; }
   body.christmas .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite,xmPaletteGlow 1.8s ease-in-out infinite; }
   @keyframes xmPaletteGlow{ 0%,100%{box-shadow:0 0 8px rgba(187,151,113,.35);} 50%{box-shadow:0 0 20px rgba(187,151,113,.65);} }
+  /* 元旦跨年：水凝白 / 溪水蓝 / 冰激凌粉；夜间使用同色系深蓝底 */
+  body.newyear{
+    --bg:#fff6f9; --card:#fffafd; --ink:#5b3f4b; --soft:#946878; --line:#ff9fb4;
+    --pink:#ffafc0; --pink-deep:#b83f66; --green:#2f7fa9; --green-bg:#dcf2fc;
+    --orange:#b84f70; --orange-bg:#ffe1ea; --purple:#647db5; --purple-bg:#e7edfb;
+    --gray:#8b6d78; --gray-bg:#f6e7ed;
+  }
+  body.night.newyear{
+    --bg:#172733; --card:#223746; --ink:#fbf2e3; --soft:#b8d6e8; --line:#4d7186;
+    --pink:#ffb6c1; --pink-deep:#ffb6c1; --green:#9bd1ee; --green-bg:#294758;
+    --orange:#ffb6c1; --orange-bg:#49333e; --purple:#b3c8ed; --purple-bg:#2d3d50;
+    --gray:#c8bbb0; --gray-bg:#3b3736;
+  }
+  body.newyear .hero{ width:min(420px,92%); filter:drop-shadow(0 8px 16px rgba(255,159,180,.3)); }
+  body.newyear .book{ border-style:dashed; box-shadow:0 3px 12px rgba(255,159,180,.2); }
+  body.newyear .banner, body.newyear .sbtn.on, body.newyear .rollNote{ background:#ffe1ea; color:#b83f66; }
+  body.night.newyear .banner, body.night.newyear .sbtn.on, body.night.newyear .rollNote{ background:#223746; color:#ffb6c1; }
+  body.newyear .bd-cp, body.newyear .tag{ background:#ffe1ea; color:#b83f66; }
+  body.night.newyear .bd-cp, body.night.newyear .tag{ background:#49333e; color:#ffd5dd; }
+  body.newyear .bd-ok{ background:#dcf2fc; color:#2f7fa9; }
+  body.night.newyear .bd-ok{ background:#315165; color:#e0f3fc; }
+  body.newyear .bd-ing{ background:#ffe1ea; color:#b84f70; }
+  body.newyear .bd-ex{ background:#e7edfb; color:#5874ab; }
+  body.night.newyear .bd-ing, body.night.newyear .bd-ex{ background:#364b60; color:#e2edf8; }
+  body.newyear .dl, body.newyear .dl2{ background:#75bce9; color:#273c49; box-shadow:0 2px 7px rgba(117,188,233,.34); }
+  body.newyear .dl:hover, body.newyear .dl2:hover{ background:#ffafc0; color:#543542; }
+  body.night.newyear .dl, body.night.newyear .dl2{ background:#ffb6c1; color:#172733; box-shadow:0 2px 7px rgba(255,182,193,.2); }
+  body.night.newyear .dl:hover, body.night.newyear .dl2:hover{ background:#86bee3; color:#172733; }
+  body.newyear .rollNote.devil{ background:#b83f66; color:#fffafd; }
+  body.night.newyear .rollNote.devil{ background:#ffb6c1; color:#172733; }
+  body.newyear .floatBtn.diceBtn{ background:linear-gradient(135deg,#ffafc0,#75bce9,#fff1f6,#ffd3e0,#75bce9,#ffafc0);
+    background-size:400% 400%; animation:hxShift 2.8s ease infinite,nyPaletteGlow 2.2s ease-in-out infinite; }
+  body.newyear .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite,nyPaletteGlow 2.2s ease-in-out infinite; }
+  @keyframes nyPaletteGlow{ 0%,100%{box-shadow:0 0 8px rgba(134,190,227,.42);} 50%{box-shadow:0 0 20px rgba(255,182,193,.7);} }
+  body.newyear .hxline{ color:var(--pink-deep); animation:hxBlink 3s ease-in-out infinite; }
+  body.newyear .rollCard .rollDice .gt{ background:none; -webkit-background-clip:border-box; background-clip:border-box;
+    animation:nyColor 4.8s linear infinite; }
+  @keyframes nyColor{
+    0%,100%{ color:#b83f66; text-shadow:0 0 6px rgba(255,175,192,.42); }
+    50%{ color:#2f7fa9; text-shadow:0 0 6px rgba(117,188,233,.46); } }
+  body.night.newyear .rollCard .rollDice .gt{ animation-name:nyColorNight; }
+  @keyframes nyColorNight{
+    0%,100%{ color:#ffb6c1; text-shadow:0 0 6px rgba(255,182,193,.38); }
+    50%{ color:#86bee3; text-shadow:0 0 6px rgba(134,190,227,.45); } }
+  /* 春节：中国红 / 鎏金 / 暖米白；夜间为深红棕配金 */
+  body.cny{
+    --bg:#A23A33; --card:#fff9ef; --ink:#8a2323; --soft:#b06445; --line:#efc9a0;
+    --pink:#e8552f; --pink-deep:#c02718; --green:#2e7d4f; --green-bg:#e2f0e2;
+    --orange:#d98a1f; --orange-bg:#fbe7c2; --purple:#b04a6a; --purple-bg:#f7e0e6;
+    --gray:#9a7a68; --gray-bg:#f3e5d5;
+  }
+  body.night.cny{
+    --bg:#2b1414; --card:#3a1d1a; --ink:#f5d9b8; --soft:#d9a17c; --line:#6b3a2e;
+    --pink:#f2b94b; --pink-deep:#ffcf7a; --green:#8fc7a0; --green-bg:#33402e;
+    --orange:#f2b94b; --orange-bg:#4a3520; --purple:#e08a9e; --purple-bg:#42282e;
+    --gray:#c4a88e; --gray-bg:#40322a;
+  }
+  body.cny .hero{ width:min(420px,92%); filter:drop-shadow(0 8px 16px rgba(60,10,10,.45)); }
+  body.cny .book{ background:#fff9ef; color:#8a2323; border-style:dashed; box-shadow:0 3px 12px rgba(60,10,10,.3); }
+  body.night.cny .book{ background:var(--card); color:var(--ink); }
+  body.night.cny .book .author, body.night.cny .book .meta{ color:var(--soft); }
+  /* 红底上的标题与说明文字换成金/米色 */
+  body.cny header h1{ color:#ffe9b8; }
+  body.cny header .upd, body.cny #listView .stats, body.cny #listView .center{ color:#f0c8a0; }
+  /* 阅读页保持米色纸面，正文不印在红底上 */
+  body.cny #readView{ background:#fff9ef; border-radius:18px; padding:6px 18px 22px; box-shadow:0 3px 14px rgba(60,10,10,.3); }
+  body.cny .readerBar{ background:#fff9ef; }
+  body.night.cny #readView{ background:transparent; box-shadow:none; }
+  body.night.cny .readerBar{ background:var(--bg); }
+  body.cny .banner, body.cny .sbtn.on, body.cny .rollNote{ background:#fbe7c2; color:#c02718; }
+  body.night.cny .banner, body.night.cny .sbtn.on, body.night.cny .rollNote{ background:#3a1d1a; color:#ffcf7a; }
+  body.cny .bd-cp, body.cny .tag{ background:#fbe7c2; color:#c02718; }
+  body.night.cny .bd-cp, body.night.cny .tag{ background:#4a3520; color:#ffd98a; }
+  body.cny .bd-ok{ background:#e2f0e2; color:#2e7d4f; }
+  body.night.cny .bd-ok{ background:#33402e; color:#c9e8cf; }
+  body.cny .bd-ing{ background:#fbe7c2; color:#b06a10; }
+  body.cny .bd-ex{ background:#f7e0e6; color:#b04a6a; }
+  body.night.cny .bd-ing, body.night.cny .bd-ex{ background:#42282e; color:#f2c4d0; }
+  body.cny .dl, body.cny .dl2{ background:#c02718; color:#ffe9b8; box-shadow:0 2px 7px rgba(192,39,24,.35); }
+  body.cny .dl:hover, body.cny .dl2:hover{ background:#e8552f; color:#fff9ef; }
+  body.night.cny .dl, body.night.cny .dl2{ background:#f2b94b; color:#2b1414; box-shadow:0 2px 7px rgba(242,185,75,.25); }
+  body.night.cny .dl:hover, body.night.cny .dl2:hover{ background:#ffcf7a; color:#2b1414; }
+  body.cny .rollNote.devil{ background:#c02718; color:#ffe9b8; }
+  body.night.cny .rollNote.devil{ background:#f2b94b; color:#2b1414; }
+  body.cny .floatBtn.diceBtn{ background:linear-gradient(135deg,#c02718,#f2b94b,#e8552f,#ffd98a,#c02718);
+    background-size:400% 400%; animation:hxShift 2.8s ease infinite,cnyPaletteGlow 2.2s ease-in-out infinite; }
+  body.cny .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite,cnyPaletteGlow 2.2s ease-in-out infinite; }
+  @keyframes cnyPaletteGlow{ 0%,100%{box-shadow:0 0 8px rgba(242,185,75,.45);} 50%{box-shadow:0 0 20px rgba(232,85,47,.7);} }
+  body.cny .hxline{ color:#ffd98a; animation:hxBlink 3s ease-in-out infinite; }
+  body.cny .rollCard .rollDice .gt{ background:none; -webkit-background-clip:border-box; background-clip:border-box;
+    animation:cnyColor 4.8s linear infinite; }
+  @keyframes cnyColor{
+    0%,100%{ color:#c02718; text-shadow:0 0 6px rgba(232,85,47,.42); }
+    50%{ color:#d98a1f; text-shadow:0 0 6px rgba(242,185,75,.5); } }
+  body.night.cny .rollCard .rollDice .gt{ animation-name:cnyColorNight; }
+  @keyframes cnyColorNight{
+    0%,100%{ color:#f2b94b; text-shadow:0 0 6px rgba(242,185,75,.4); }
+    50%{ color:#ff8a5c; text-shadow:0 0 6px rgba(232,85,47,.5); } }
   *{box-sizing:border-box; margin:0; padding:0;}
   button:focus-visible,a:focus-visible,input:focus-visible{ outline:3px solid var(--orange); outline-offset:3px; }
   body{ background:var(--bg); color:var(--ink); min-height:100vh;
@@ -47,8 +145,8 @@
   .deco.d1{ top:12%; left:6%; } .deco.d2{ top:22%; right:8%; animation-delay:1.2s; }
   .deco.d3{ bottom:14%; left:10%; animation-delay:2s; } .deco.d4{ bottom:20%; right:6%; animation-delay:.6s; }
   @keyframes float{ 0%,100%{transform:translateY(0) rotate(-6deg);} 50%{transform:translateY(-14px) rotate(6deg);} }
-  .deco.hxonly, .deco.xmonly{ display:none; }
-  body.halloween .deco.hxonly, body.christmas .deco.xmonly{ display:block; }
+  .deco.hxonly, .deco.xmonly, .deco.nyonly, .deco.cnyonly{ display:none; }
+  body.halloween .deco.hxonly, body.christmas .deco.xmonly, body.newyear .deco.nyonly, body.cny .deco.cnyonly{ display:block; }
   .wrap{ position:relative; z-index:1; max-width:720px; margin:0 auto; padding:24px 16px 60px; }
   header{ text-align:center; padding:28px 0 20px; }
   header h1{ font-size:32px; letter-spacing:2px; }
@@ -142,7 +240,7 @@
 .floatBtn:active{ transform:scale(.92); }
 .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite; opacity:.95; }
 @keyframes diceSpin{ 0%{transform:rotate(0) scale(1);} 50%{transform:rotate(180deg) scale(1.18);} 100%{transform:rotate(360deg) scale(1);} }
-/* 闪光渐变骰子按钮（用户指定：万圣节后也保留，所以不挂 halloween 开关） */
+/* 闪光渐变骰子按钮 */
 .floatBtn.diceBtn{ background:linear-gradient(135deg,#f7a8b8,#e8a04c,#b48ec9,#7fb685,#f7a8b8);
   background-size:400% 400%; animation:hxShift 2s ease infinite, hxGlow .9s ease-in-out infinite; }
 .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite, hxGlow .9s ease-in-out infinite; }
@@ -236,10 +334,20 @@ body.night.christmas .rollNote.devil{ background:#bb9771; color:#25271f; }
 <div class="deco xmonly" style="top:34%;left:13%;font-size:25px;animation-delay:2.8s">⛄</div>
 <div class="deco xmonly" style="bottom:6%;right:23%;font-size:25px;animation-delay:3.4s">🍪</div>
 <div class="deco xmonly" style="top:54%;right:9%;font-size:26px;animation-delay:3s">🎅</div>
+<div class="deco nyonly" style="top:7%;left:43%;font-size:25px;animation-delay:1.9s">🎉</div>
+<div class="deco nyonly" style="top:34%;right:13%;font-size:25px;animation-delay:2.8s">🎈</div>
+<div class="deco nyonly" style="bottom:6%;left:24%;font-size:25px;animation-delay:3.4s">🎇</div>
+<div class="deco nyonly" style="top:54%;left:9%;font-size:26px;animation-delay:3s">🥂</div>
+<div class="deco cnyonly" style="top:7%;left:43%;font-size:25px;animation-delay:1.9s">🏮</div>
+<div class="deco cnyonly" style="top:34%;right:13%;font-size:25px;animation-delay:2.8s">🧨</div>
+<div class="deco cnyonly" style="bottom:6%;left:24%;font-size:25px;animation-delay:3.4s">🎆</div>
+<div class="deco cnyonly" style="top:54%;left:9%;font-size:26px;animation-delay:3s">🧧</div>
 <div class="wrap">
   <header>
     <img class="hero" id="heroImg" src="./halloween-hero.png" alt="万圣限定：女巫小猪、南瓜刺猬和木乃伊刺猬" style="display:none">
     <img class="hero" id="xmHeroImg" src="./christmas-hero.png" alt="圣诞限定：圣诞帽小猪、驯鹿刺猬和圣诞树旁的小刺猬" style="display:none">
+    <img class="hero" id="nyHeroImg" src="./newyear-hero.png" alt="元旦跨年限定：小猪和两只刺猬在气球与烟花中庆祝 2027 年" style="display:none">
+    <img class="hero" id="cnyHeroImg" src="./cny-yj.png" alt="春节限定：刺猬猪一家穿新衣拜年，灯笼福字与鞭炮烟花" style="display:none">
     <h1>🐻 𝐋𝐈𝐁𝐑𝐀𝐑𝐘 🐰</h1>
     <p class="hxline" id="tagline">◆ 复婚好吗，孩子总哭 ◆</p>
     <p class="upd" id="lastUpd" style="display:none"></p>
@@ -308,6 +416,16 @@ const XM_END   = +new Date("2026-12-28T00:00:00+08:00");  /* 北京时间12月28
 const XM_PREVIEW = new URLSearchParams(location.search).get("skin") === "christmas"
   && ["localhost","127.0.0.1"].includes(location.hostname);  /* 仅本地预览可提前开启 */
 function xmOn(){ return XM_PREVIEW || (Date.now() >= XM_START && Date.now() < XM_END); }
+const NY_START = +new Date("2026-12-31T00:00:00+08:00");  /* 北京时间12月31日0点上线 */
+const NY_END   = +new Date("2027-01-04T00:00:00+08:00");  /* 1月3日24点（即1月4日0点）恢复原版 */
+const NY_PREVIEW = new URLSearchParams(location.search).get("skin") === "newyear"
+  && ["localhost","127.0.0.1"].includes(location.hostname);  /* 仅本地预览可提前开启 */
+function nyOn(){ return NY_PREVIEW || (Date.now() >= NY_START && Date.now() < NY_END); }
+const CNY_START = +new Date("2027-01-30T00:00:00+08:00");  /* 北京时间1月30日0点（北方小年）上线 */
+const CNY_END   = +new Date("2027-02-21T00:00:00+08:00");  /* 2月20日24点（元宵节结束）恢复原版 */
+const CNY_PREVIEW = new URLSearchParams(location.search).get("skin") === "cny"
+  && ["localhost","127.0.0.1"].includes(location.hostname);  /* 仅本地预览可提前开启 */
+function cnyOn(){ return CNY_PREVIEW || (Date.now() >= CNY_START && Date.now() < CNY_END); }
 /* ==================== */
 /* 顶部横幅：在仓库根目录放一个 00-banner.txt，写了内容就显示在书架顶端，
    文件留空或删除则自动隐藏。支持多行文本。 */
@@ -344,12 +462,29 @@ function applySkin(){
     document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
     return;
   }
-  if(!xmOn()) return;
-  document.body.classList.add("christmas");
-  $("xmHeroImg").style.display = "";
-  $("tagline").textContent = "🎁 复婚好吗，孩子总哭 🎁";
-  const sw = { d3:"🎁", d4:"🦌", t80:"❄️" };
-  document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
+  if(xmOn()){
+    document.body.classList.add("christmas");
+    $("xmHeroImg").style.display = "";
+    $("tagline").textContent = "🎁 复婚好吗，孩子总哭 🎁";
+    const sw = { d3:"🎁", d4:"🦌", t80:"❄️" };
+    document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
+    return;
+  }
+  if(nyOn()){
+    document.body.classList.add("newyear");
+    $("nyHeroImg").style.display = "";
+    $("tagline").textContent = "✨ 复婚好吗，孩子总哭 ✨";
+    const sw = { d3:"🎈", d4:"✨", t80:"🎉" };
+    document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
+    return;
+  }
+  if(cnyOn()){
+    document.body.classList.add("cny");
+    $("cnyHeroImg").style.display = "";
+    $("tagline").textContent = "🏮 复婚好吗，孩子总哭 🏮";
+    const sw2 = { d3:"🧧", d4:"🏮", t80:"🧨" };
+    document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw2[el.dataset.d]) el.textContent = sw2[el.dataset.d]; });
+  }
 }
 
 function closeBanner(){
@@ -584,7 +719,9 @@ function rollCardHTML(b, sameAuthor, streak){
     note += `<div class="rollNote devil">${emo} ${msg}</div>`;
   }
   const festiveSub = hwOn() ? `<div class="hxSub">👻 Trick or Treat 👻</div>`
-                   : xmOn() ? `<div class="hxSub">🎄 Merry Christmas 🎄</div>` : "";
+                   : xmOn() ? `<div class="hxSub">🎄 Merry Christmas 🎄</div>`
+                   : nyOn() ? `<div class="hxSub">🎉 Happy New Year 2027 🎉</div>`
+                   : cnyOn() ? `<div class="hxSub">🧧 新春大吉 🧧</div>` : "";
   return `<div class="rollDice">🎲 <span class="gt">同人抽抽乐</span> 🎲</div>
     ${festiveSub}
     <div>${badgesOf(b)}</div>
@@ -608,6 +745,8 @@ function confettiBurst(){
   cv.style.display = "block";
   const colors = hwOn() ? ["#e8a04c","#e07b39","#b48ec9","#7a5c96","#ef7d9a","#5c4033"]
                : xmOn() ? ["#78211e","#616852","#bb9771","#beb3ac","#d8c8b8"]
+               : nyOn() ? ["#ffb6c1","#86bee3","#fbf2e3","#ffd3e0","#bbe9f2"]
+               : cnyOn() ? ["#c02718","#e8552f","#f2b94b","#ffd98a","#fbe7c2","#8a2323"]
                         : ["#ef7d9a","#f7a8b8","#e8a04c","#7fb685","#b48ec9","#c08552"];
   const parts = [];
   const cx = W/2, cy = H*0.42;
@@ -687,7 +826,7 @@ function renderNextChunk(){
     ? `已加载 ${Math.min(99, Math.round(READ.chars / READ.totalChars * 100))}%`
     : "";
   if(!more && READ.totalChars > CHUNK_CHARS)
-    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎄 全文完 🎁":"🐻 全文完 🐰"} ——</div>`);
+    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎄 全文完 🎁":nyOn()?"🎆 全文完 🎊":cnyOn()?"🏮 全文完 🧧":"🐻 全文完 🐰"} ——</div>`);
 }
 
 async function showReader(enc){
@@ -765,7 +904,7 @@ let fs = +(localStorage.getItem("bbfs")||18);
 function fontStep(d){ fs=Math.min(26,Math.max(14,fs+d)); localStorage.setItem("bbfs",fs); $("content").style.fontSize=fs+"px"; }
 function applyNight(){
   let v = localStorage.getItem("bbnight");
-  if(v === null) v = (hwOn() || xmOn()) ? "1" : "0";  /* 节日期间新访客默认夜间 */
+  if(v === null) v = "0";  /* 皮肤默认日间；只有特别指定才默认夜间 */
   const on = v==="1";
   document.body.classList.toggle("night",on);
   $("nightBtn").textContent = on ? "☀️" : "🌙";
