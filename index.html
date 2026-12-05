@@ -421,6 +421,30 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
 @media (prefers-reduced-motion:reduce){
   .deco,.floatBtn.diceBtn,.hxline,.hxSub,.rollDice .gt,.rollCard,#rollBody.settle,.libraryTitle span{ animation:none!important; }
 }
+  /* 春日试色：草绿底 + 奶白卡 + 浅粉按钮（仅日间） */
+  body.spring:not(.night){ --bg:#AACB74; --card:#FFFFE9; }
+  body.spring:not(.night) .hero{ filter:drop-shadow(0 8px 16px rgba(60,80,30,.35)); }
+  body.spring:not(.night) header h1{ color:#3c4f27; }
+  body.spring:not(.night) header .hxline{ color:#a04a5e; }
+  body.spring:not(.night) header .upd, body.spring:not(.night) #listView .stats, body.spring:not(.night) #listView .center{ color:#4d6032; }
+  body.spring:not(.night) .book{ box-shadow:0 3px 12px rgba(60,80,30,.22); }
+  body.spring:not(.night) .dl, body.spring:not(.night) .dl2{ background:#FED5D6; color:#a04a5e; box-shadow:0 2px 7px rgba(60,80,30,.2); }
+  body.spring:not(.night) .dl:hover, body.spring:not(.night) .dl2:hover{ background:#f3a7b4; color:#7c3548; }
+  body.spring:not(.night) #readView{ background:#FFFFE9; border-radius:18px; padding:6px 18px 22px; box-shadow:0 3px 14px rgba(60,80,30,.25); }
+  /* 书卡虚线描边内收 7px + 加粗到 2px */
+  body.spring .book{ border:none; }
+  body.spring .book::before{ content:""; position:absolute; inset:7px; border:2px dashed var(--line); border-radius:12px; pointer-events:none; }
+  /* 批注微调：奶白副标题、奶黄回顶按钮、浮动按钮 opacity .8 */
+  body.spring:not(.night) header .hxline{ color:#FFFFE4; }
+  body.spring .floatBtn{ opacity:.8; }
+  body.spring .floatBtn.topBtn{ background:#F9D86C; }
+  /* 夜间去粉换黄：按钮、标签、徽章、提示条 */
+  body.night.spring{ --pink:#F9D86C; --pink-deep:#f4dd8a; }
+  body.night.spring .banner, body.night.spring .sbtn.on, body.night.spring .rollNote{ background:#2c3a22; color:#f4dd8a; }
+  body.night.spring .bd-cp, body.night.spring .tag{ background:#4a4028; color:#f4dd8a; }
+  body.night.spring .dl, body.night.spring .dl2{ background:#F9D86C; color:#202b18; box-shadow:0 2px 7px rgba(249,216,108,.25); }
+  body.night.spring .rollNote.devil{ background:#F9D86C; color:#202b18; }
+  body.spring:not(.night) .readerBar{ background:#FFFFE9; }
 </style>
 <base target="_blank">
 <!-- ▼▼▼ 下载统计： ▼▼▼ -->
@@ -846,7 +870,7 @@ function rollCardHTML(b, sameAuthor, streak){
                    : xmOn() ? `<div class="hxSub">🎄 Merry Christmas 🎄</div>`
                    : nyOn() ? `<div class="hxSub">🎉 Happy New Year 2027 🎉</div>`
                    : cnyOn() ? `<div class="hxSub">🧧 新春大吉 🧧</div>`
-                   : spOn() ? `<div class="hxSub">🌸 春天快乐 🌸</div>` : "";
+                   : spOn() ? `<div class="hxSub">🌸(*ФωФ)=➳❥(∵*)🌿</div>` : "";
   return `<div class="rollDice">🎲 <span class="gt">同人抽抽乐</span> 🎲</div>
     ${festiveSub}
     <div>${badgesOf(b)}</div>
@@ -952,7 +976,7 @@ function renderNextChunk(){
     ? `已加载 ${Math.min(99, Math.round(READ.chars / READ.totalChars * 100))}%`
     : "";
   if(!more && READ.totalChars > CHUNK_CHARS)
-    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎁 全文完 🎁":nyOn()?"🎆 全文完 🎊":cnyOn()?"🏮 全文完 🧧":spOn()?"🌸 全文完 🌷":"🐻 全文完 🐰"} ——</div>`);
+    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎁 全文完 🎁":nyOn()?"🎆 全文完 🎊":cnyOn()?"🏮 全文完 🧧":spOn()?"🌸 全文完 🌿":"🐻 全文完 🐰"} ——</div>`);
 }
 
 async function showReader(enc){
