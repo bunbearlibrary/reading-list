@@ -95,8 +95,10 @@
     --gray:#c4a88e; --gray-bg:#40322a;
   }
   body.cny .hero{ width:min(420px,92%); filter:drop-shadow(0 8px 16px rgba(60,10,10,.45)); }
-  body.cny .book{ background:#fff9ef; color:#8a2323; border-style:dashed; box-shadow:0 3px 12px rgba(60,10,10,.3); }
-  body.night.cny .book{ background:var(--card); color:var(--ink); }
+  body.cny .book{ background:#fff9ef; color:#8a2323; border:1px solid #d9a94f; border-radius:8px;
+    box-shadow:inset 0 0 0 3px #fff9ef, inset 0 0 0 4px #d9a94f, 0 3px 12px rgba(60,10,10,.3); }
+  body.night.cny .book{ background:var(--card); color:var(--ink); border:1px solid #c9a35f; border-radius:8px;
+    box-shadow:inset 0 0 0 3px #3a1d1a, inset 0 0 0 4px #c9a35f, 0 3px 12px rgba(0,0,0,.25); }
   body.night.cny .book .author, body.night.cny .book .meta{ color:var(--soft); }
   /* 红底上的标题与说明文字换成金/米色 */
   body.cny header h1{ color:#ECBE75; }
