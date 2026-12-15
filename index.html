@@ -211,7 +211,7 @@
     background:var(--vd-dot) left top/4px 10px repeat-y,var(--vd-dot) right top/4px 10px repeat-y; }
   body.valentine #readView{ background:var(--card); border-radius:18px; padding:6px 18px 22px; box-shadow:0 3px 14px rgba(75,25,43,.25); }
   body.valentine .readerBar{ background:var(--card); }
-  body.night.valentine #readView{ background:transparent; border-radius:0; padding:0; box-shadow:none; }
+  body.night.valentine #readView{ background:transparent; box-shadow:none; }
   body.night.valentine .readerBar{ background:var(--bg); }
   body.valentine .banner, body.valentine .sbtn.on, body.valentine .rollNote{ background:#F8D4DC; color:#5A362C; }
   body.night.valentine .banner, body.night.valentine .sbtn.on, body.night.valentine .rollNote{ background:#513037; color:#FFC1CF; }
@@ -475,10 +475,16 @@ body.christmas:not(.night) #listView .stats,
 body.christmas:not(.night) #listView .center{ color:#ead8b8; }
 body.christmas:not(.night) .bd-cp{ background:#A53C32; color:#D5C09B; }
 body.christmas:not(.night) #search{ color:#6D2822; opacity:.9; }
-body.christmas:not(.night) #readView{
-  background:var(--card); border:1px solid var(--line); border-radius:2px;
+body.christmas #readView{
+  border:1px solid var(--line); border-radius:2px;
   padding:0 18px 24px;
+}
+body.christmas:not(.night) #readView{
+  background:var(--card);
   box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px rgba(167,125,79,.45),0 4px 14px rgba(40,8,7,.2);
+}
+body.night.christmas #readView{
+  background:transparent; border-color:transparent; box-shadow:none;
 }
 body.christmas:not(.night) .readerBar{ background:var(--card); }
 /* 圣诞彩灯标题：七个字母依次亮起，其他皮肤保持原样 */
@@ -500,7 +506,7 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
   50%{ opacity:1; transform:scale(1); }
 }
 @media (max-width:480px){
-  body.christmas:not(.night) #readView{ padding:0 12px 20px; }
+  body.christmas #readView{ padding:0 12px 20px; }
 }
 @media (prefers-reduced-motion:reduce){
   .deco,.floatBtn.diceBtn,.hxline,.hxSub,.rollDice .gt,.rollCard,#rollBody.settle,.libraryTitle span{ animation:none!important; }
@@ -514,7 +520,9 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
   body.spring:not(.night) .book{ box-shadow:0 3px 12px rgba(60,80,30,.22); }
   body.spring:not(.night) .dl, body.spring:not(.night) .dl2{ background:#FED5D6; color:#a04a5e; box-shadow:0 2px 7px rgba(60,80,30,.2); }
   body.spring:not(.night) .dl:hover, body.spring:not(.night) .dl2:hover{ background:#f3a7b4; color:#7c3548; }
-  body.spring:not(.night) #readView{ background:#FFFFE9; border-radius:18px; padding:6px 18px 22px; box-shadow:0 3px 14px rgba(60,80,30,.25); }
+  body.spring #readView{ border-radius:18px; padding:6px 18px 22px; }
+  body.spring:not(.night) #readView{ background:#FFFFE9; box-shadow:0 3px 14px rgba(60,80,30,.25); }
+  body.night.spring #readView{ background:transparent; box-shadow:none; }
   /* 书卡虚线描边内收 7px + 加粗到 2px */
   body.spring .book{ border:none; }
   body.spring .book::before{ content:""; position:absolute; inset:7px; border:2px dashed var(--line); border-radius:12px; pointer-events:none; }
