@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <title>YJlib</title>
 <style>
   :root{
@@ -176,6 +179,70 @@
   @keyframes spColorNight{
     0%,100%{ color:#f4c2cc; text-shadow:0 0 6px rgba(240,174,188,.4); }
     50%{ color:#cce892; text-shadow:0 0 6px rgba(204,232,146,.45); } }
+  /* 情人节：暖玫红 #D17F90 / 奶油白 #FFF6E8 / 巧克力 #5A362C */
+  body.valentine{
+    --bg:#D17F90; --card:#FFF6E8; --ink:#5A362C; --soft:#936657; --line:#D98CA4;
+    --pink:#F4A7BA; --pink-deep:#A23A53; --green:#6F8A62; --green-bg:#E6EED9;
+    --orange:#B9744C; --orange-bg:#F7DEC9; --purple:#9A6C87; --purple-bg:#F1DCE5;
+    --gray:#9B8277; --gray-bg:#EFE1D6;
+  }
+  body.night.valentine{
+    --bg:#2B181B; --card:#42272A; --ink:#FFF0DE; --soft:#DDB5AE; --line:#85515F;
+    --pink:#F0A3B7; --pink-deep:#FFC1CF; --green:#B7CDA5; --green-bg:#394232;
+    --orange:#E5B98D; --orange-bg:#4B352C; --purple:#D2A9BE; --purple-bg:#48313E;
+    --gray:#C4ADA3; --gray-bg:#493733;
+  }
+  body.valentine .hero{ width:min(440px,94%); filter:none; }
+  body.night.valentine .hero{ filter:drop-shadow(0 8px 16px rgba(75,25,43,.38)); }
+  body.valentine header h1{ color:#FFF6E8; }
+  body.valentine header .upd, body.valentine #listView .stats, body.valentine #listView .center{ color:#FFE9D6; }
+  body.night.valentine header .upd, body.night.valentine #listView .stats, body.night.valentine #listView .center{ color:var(--soft); }
+  body.valentine .book{
+    --vd-dot:radial-gradient(circle at 2px 2px,var(--line) 0,var(--line) 1.5px,transparent 1.7px);
+    border:none; box-shadow:0 3px 12px rgba(75,25,43,.22);
+    background:var(--vd-dot) left 8px top 8px/4px 4px no-repeat,
+      var(--vd-dot) right 8px top 8px/4px 4px no-repeat,
+      var(--vd-dot) left 8px bottom 8px/4px 4px no-repeat,
+      var(--vd-dot) right 8px bottom 8px/4px 4px no-repeat,var(--card);
+  }
+  body.valentine .book::before{ content:""; position:absolute; left:16px; right:16px; top:5px; bottom:5px; pointer-events:none;
+    background:var(--vd-dot) left top/10px 4px repeat-x,var(--vd-dot) left bottom/10px 4px repeat-x; }
+  body.valentine .book::after{ content:""; position:absolute; left:5px; right:5px; top:16px; bottom:16px; pointer-events:none;
+    background:var(--vd-dot) left top/4px 10px repeat-y,var(--vd-dot) right top/4px 10px repeat-y; }
+  body.valentine #readView{ background:var(--card); border-radius:18px; padding:6px 18px 22px; box-shadow:0 3px 14px rgba(75,25,43,.25); }
+  body.valentine .readerBar{ background:var(--card); }
+  body.night.valentine #readView{ background:transparent; border-radius:0; padding:0; box-shadow:none; }
+  body.night.valentine .readerBar{ background:var(--bg); }
+  body.valentine .banner, body.valentine .sbtn.on, body.valentine .rollNote{ background:#F8D4DC; color:#5A362C; }
+  body.night.valentine .banner, body.night.valentine .sbtn.on, body.night.valentine .rollNote{ background:#513037; color:#FFC1CF; }
+  body.valentine .bd-cp{ background:#A23A53; color:#FCF5E8; }
+  body.valentine .tag, body.valentine .bd-ex{ background:#F8D4DC; color:#5A362C; }
+  body.night.valentine .bd-cp, body.night.valentine .tag{ background:#513037; color:#FFC1CF; }
+  body.night.valentine .bd-ex{ background:#513037; color:#FFC1CF; }
+  body.valentine .dl, body.valentine .dl2{ background:#5A362C; color:#FFF6E8; box-shadow:0 2px 7px rgba(75,25,43,.28); }
+  body.valentine .dl{ opacity:.9; }
+  body.valentine .dl:hover, body.valentine .dl2:hover{ background:#A23A53; color:#FFF6E8; }
+  body.night.valentine .dl, body.night.valentine .dl2{ background:#F0A3B7; color:#2B181B; box-shadow:0 2px 7px rgba(240,163,183,.22); }
+  body.night.valentine .dl:hover, body.night.valentine .dl2:hover{ background:#FFF0DE; color:#2B181B; }
+  body.valentine .rollNote.devil{ background:#A23A53; color:#FFF6E8; }
+  body.night.valentine .rollNote.devil{ background:#F0A3B7; color:#2B181B; }
+  body.valentine .floatBtn{ opacity:.8; }
+  body.valentine .floatBtn.topBtn{ background:#F4A7BA; color:#5A362C; }
+  body.valentine .floatBtn.bottomBtn{ background:#FFF0D5; color:#5A362C; }
+  body.valentine .floatBtn.diceBtn{ background:linear-gradient(135deg,#D17F90,#F4A7BA,#FFF6E8,#F8D4DC,#D17F90);
+    background-size:400% 400%; animation:hxShift 2.8s ease infinite,vdPaletteGlow 2.2s ease-in-out infinite; }
+  body.valentine .floatBtn.diceBtn.rolling{ animation:diceSpin .45s linear infinite,vdPaletteGlow 2.2s ease-in-out infinite; }
+  @keyframes vdPaletteGlow{ 0%,100%{box-shadow:0 0 8px rgba(162,58,83,.42);} 50%{box-shadow:0 0 20px rgba(255,246,232,.72);} }
+  body.valentine .hxline{ color:#FFF0DE; animation:hxBlink 3s ease-in-out infinite; }
+  body.valentine .rollCard .rollDice .gt{ background:none; -webkit-background-clip:border-box; background-clip:border-box;
+    animation:vdColor 4.8s linear infinite; }
+  @keyframes vdColor{
+    0%,100%{ color:#A23A53; text-shadow:0 0 6px rgba(244,167,186,.45); }
+    50%{ color:#E08091; text-shadow:0 0 6px rgba(244,167,186,.4); } }
+  body.night.valentine .rollCard .rollDice .gt{ animation-name:vdColorNight; }
+  @keyframes vdColorNight{
+    0%,100%{ color:#FFC1CF; text-shadow:0 0 6px rgba(240,163,183,.4); }
+    50%{ color:#FFF0DE; text-shadow:0 0 6px rgba(255,240,222,.38); } }
   *{box-sizing:border-box; margin:0; padding:0;}
   button:focus-visible,a:focus-visible,input:focus-visible{ outline:3px solid var(--orange); outline-offset:3px; }
   body{ background:var(--bg); color:var(--ink); min-height:100vh;
@@ -186,8 +253,8 @@
   .deco.d1{ top:12%; left:6%; } .deco.d2{ top:22%; right:8%; animation-delay:1.2s; }
   .deco.d3{ bottom:14%; left:10%; animation-delay:2s; } .deco.d4{ bottom:20%; right:6%; animation-delay:.6s; }
   @keyframes float{ 0%,100%{transform:translateY(0) rotate(-6deg);} 50%{transform:translateY(-14px) rotate(6deg);} }
-  .deco.hxonly, .deco.xmonly, .deco.nyonly, .deco.cnyonly, .deco.spronly{ display:none; }
-  body.halloween .deco.hxonly, body.christmas .deco.xmonly, body.newyear .deco.nyonly, body.cny .deco.cnyonly, body.spring .deco.spronly{ display:block; }
+  .deco.hxonly, .deco.xmonly, .deco.nyonly, .deco.vdonly, .deco.cnyonly, .deco.spronly{ display:none; }
+  body.halloween .deco.hxonly, body.christmas .deco.xmonly, body.newyear .deco.nyonly, body.valentine .deco.vdonly, body.cny .deco.cnyonly, body.spring .deco.spronly{ display:block; }
   .wrap{ position:relative; z-index:1; max-width:720px; margin:0 auto; padding:24px 16px 60px; }
   header{ text-align:center; padding:28px 0 20px; }
   header h1{ font-size:32px; letter-spacing:2px; }
@@ -256,11 +323,26 @@
   .rel a{ color:var(--pink-deep); font-weight:600; }
   .center{ text-align:center; color:var(--soft); padding:60px 0; font-size:15px; line-height:2; }
   .moreWrap{ text-align:center; padding:6px 0 30px; }
-  .readerBar{ position:sticky; top:0; z-index:5; display:flex; gap:8px; align-items:center;
+  .readerBar{ position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:8px; align-items:center;
     background:var(--bg); padding:10px 0; border-bottom:1px dashed var(--line); }
+  .readerControls{ display:flex; gap:8px; align-items:center; margin-left:auto; }
   .rbtn{ border:2px solid var(--line); background:var(--card); color:var(--ink);
     border-radius:999px; padding:8px 14px; font-size:14px; cursor:pointer;
     display:inline-flex; align-items:center; gap:5px; }
+  .readerBar .rbtn{ height:40px; flex:none; }
+  .fontPicker{ position:relative; display:inline-flex; }
+  .fontSelect{ appearance:none; -webkit-appearance:none; font-family:inherit; padding:8px 34px 8px 14px; }
+  .selectChevron{ position:absolute; right:12px; top:50%; width:14px; height:14px;
+    transform:translateY(-50%); color:var(--soft); pointer-events:none; }
+  .nightToggle{ width:40px; padding:0; justify-content:center; font-size:16px; }
+  .fontSizeBtn{ width:40px; padding-left:12px; padding-right:12px; justify-content:center; }
+  @media (max-width:380px){
+    .readerBack{ width:40px; padding:0; justify-content:center; }
+    .readerBackText{ display:none; }
+  }
+  #readView.serif .readerTitle, #readView.serif #content{
+    font-family:Georgia,"Times New Roman","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif; }
+  #readView.serif #content{ font-weight:500; }
   .readerTitle{ font-size:22px; font-weight:700; margin:22px 0 6px; line-height:1.6; }
   .readerMeta{ color:var(--soft); font-size:13px; margin-bottom:6px; }
   #content{ font-size:18px; line-height:2; letter-spacing:.3px; margin-top:14px; }
@@ -470,6 +552,10 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
 <div class="deco nyonly" style="top:34%;right:13%;font-size:25px;animation-delay:2.8s">🎈</div>
 <div class="deco nyonly" style="bottom:6%;left:24%;font-size:25px;animation-delay:3.4s">🎇</div>
 <div class="deco nyonly" style="top:54%;left:9%;font-size:26px;animation-delay:3s">🥂</div>
+<div class="deco vdonly" style="top:7%;left:43%;font-size:25px;animation-delay:1.9s">💌</div>
+<div class="deco vdonly" style="top:34%;right:13%;font-size:25px;animation-delay:2.8s">🍫</div>
+<div class="deco vdonly" style="bottom:6%;left:24%;font-size:25px;animation-delay:3.4s">💐</div>
+<div class="deco vdonly" style="top:54%;left:9%;font-size:26px;animation-delay:3s">💝</div>
 <div class="deco cnyonly" style="top:7%;left:43%;font-size:25px;animation-delay:1.9s">🏮</div>
 <div class="deco cnyonly" style="top:34%;right:13%;font-size:25px;animation-delay:2.8s">🧨</div>
 <div class="deco cnyonly" style="bottom:6%;left:24%;font-size:25px;animation-delay:3.4s">🎆</div>
@@ -483,6 +569,7 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
     <img class="hero" id="heroImg" src="./halloween-yj.png" alt="万圣限定：女巫小猪、南瓜刺猬和木乃伊刺猬" style="display:none">
     <img class="hero" id="xmHeroImg" src="./christmas-yj.png" alt="圣诞限定：圣诞帽小猪、驯鹿刺猬和圣诞树旁的小刺猬" style="display:none">
     <img class="hero" id="nyHeroImg" src="./newyear-yj.png" alt="元旦跨年限定：小猪和两只刺猬在气球与烟花中庆祝 2027 年" style="display:none">
+    <img class="hero" id="vdHeroImg" src="./valentine-yj.png" alt="情人节限定：两只小刺猬依偎亲亲，爱心巧克力与礼物相伴" style="display:none">
     <img class="hero" id="cnyHeroImg" src="./cny-yj.png" alt="春节限定：刺猬猪一家穿新衣拜年，灯笼福字与鞭炮烟花" style="display:none">
     <img class="hero" id="spHeroImg" src="./spring-yj.png" alt="春日限定：戴花环的小猪和两只小刺猬，樱花、四叶草与爱心" style="display:none">
     <h1 aria-label="🐻 LIBRARY 🐰">🐻 <span class="libraryTitle" aria-hidden="true"><span>𝐋</span><span>𝐈</span><span>𝐁</span><span>𝐑</span><span>𝐀</span><span>𝐑</span><span>𝐘</span></span> 🐰</h1>
@@ -521,10 +608,19 @@ body.christmas .libraryTitle span:nth-child(7){ --i:6; --bulb:#EFC574; }
 
   <div id="readView" style="display:none">
     <div class="readerBar">
-      <button class="rbtn" onclick="goList()"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>回书架</button>
-      <span style="flex:1"></span>
-      <button class="rbtn" onclick="fontStep(-1)">A-</button>
-      <button class="rbtn" onclick="fontStep(1)">A+</button>
+      <button class="rbtn readerBack" onclick="goList()" aria-label="回主页"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span class="readerBackText">回主页</span></button>
+      <div class="readerControls">
+        <label class="fontPicker">
+          <select class="rbtn fontSelect" id="fontSelect" aria-label="选择阅读字体" title="选择阅读字体" onchange="setReaderFont(this.value)">
+            <option value="sans">黑体</option>
+            <option value="serif">宋体</option>
+          </select>
+          <svg class="ic selectChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+        <button class="rbtn fontSizeBtn" onclick="fontStep(-1)" aria-label="减小字号">A-</button>
+        <button class="rbtn fontSizeBtn" onclick="fontStep(1)" aria-label="增大字号">A+</button>
+        <button class="rbtn nightToggle" id="readerNightBtn" aria-label="切换到夜间模式" title="切换到夜间模式">🌙</button>
+      </div>
     </div>
     <div class="readerTitle" id="rTitle"></div>
     <div class="readerMeta" id="rMeta"></div>
@@ -558,6 +654,11 @@ const NY_END   = +new Date("2027-01-04T00:00:00+08:00");  /* 1月3日24点（即
 const NY_PREVIEW = new URLSearchParams(location.search).get("skin") === "newyear"
   && ["localhost","127.0.0.1"].includes(location.hostname);  /* 仅本地预览可提前开启 */
 function nyOn(){ return NY_PREVIEW || (Date.now() >= NY_START && Date.now() < NY_END); }
+const VD_START = +new Date("2027-02-14T00:00:00+08:00");  /* 北京时间2月14日0点上线，仅情人节全天 */
+const VD_END   = +new Date("2027-02-15T00:00:00+08:00");  /* 2月15日0点恢复春节皮肤 */
+const VD_PREVIEW = new URLSearchParams(location.search).get("skin") === "valentine"
+  && ["localhost","127.0.0.1"].includes(location.hostname);  /* 仅本地预览可提前开启 */
+function vdOn(){ return VD_PREVIEW || (Date.now() >= VD_START && Date.now() < VD_END); }
 const CNY_START = +new Date("2027-01-30T00:00:00+08:00");  /* 北京时间1月30日0点（北方小年）上线 */
 const CNY_END   = +new Date("2027-02-21T00:00:00+08:00");  /* 2月20日24点（元宵节结束）恢复原版 */
 const CNY_PREVIEW = new URLSearchParams(location.search).get("skin") === "cny"
@@ -617,6 +718,15 @@ function applySkin(){
     $("nyHeroImg").style.display = "";
     $("tagline").textContent = "✨ 复婚好吗，孩子总哭 ✨";
     const sw = { d3:"🎈", d4:"✨", t80:"🎉" };
+    document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
+    return;
+  }
+  if(vdOn()){
+    document.body.classList.add("valentine");
+    $("vdHeroImg").style.display = "";
+    $("tagline").textContent = "🩷 复婚好吗，孩子总哭 🩷";
+    document.addEventListener("DOMContentLoaded",()=>{ $("diceBtn").textContent = "🔞"; },{once:true});
+    const sw = { d3:"🍫", d4:"🌹", t80:"💗" };
     document.querySelectorAll(".deco[data-d]").forEach(el=>{ if(sw[el.dataset.d]) el.textContent = sw[el.dataset.d]; });
     return;
   }
@@ -871,6 +981,7 @@ function rollCardHTML(b, sameAuthor, streak){
   const festiveSub = hwOn() ? `<div class="hxSub">👻 Trick or Treat 👻</div>`
                    : xmOn() ? `<div class="hxSub">🎄 Merry Christmas 🎄</div>`
                    : nyOn() ? `<div class="hxSub">🎉 Happy New Year 2027 🎉</div>`
+                   : vdOn() ? `<div class="hxSub">💘 Happy Valentine's Day 💘</div>`
                    : cnyOn() ? `<div class="hxSub">🧧 新春大吉 🧧</div>`
                    : spOn() ? `<div class="hxSub">🌸(*ФωФ)=➳❥(∵*)🌿</div>` : "";
   return `<div class="rollDice">🎲 <span class="gt">同人抽抽乐</span> 🎲</div>
@@ -897,6 +1008,7 @@ function confettiBurst(){
   const colors = hwOn() ? ["#e8a04c","#e07b39","#b48ec9","#7a5c96","#ef7d9a","#5c4033"]
                : xmOn() ? ["#78211e","#616852","#bb9771","#beb3ac","#d8c8b8"]
                : nyOn() ? ["#ffb6c1","#86bee3","#fbf2e3","#ffd3e0","#bbe9f2"]
+               : vdOn() ? ["#d17f90","#f4a7ba","#fff6e8","#f8d4dc","#e08091","#a23a53"]
                : cnyOn() ? ["#c02718","#e8552f","#f2b94b","#ffd98a","#fbe7c2","#8a2323"]
                : spOn() ? ["#aacb74","#cce892","#fed5d6","#f3a7b4","#ffffe9","#8fb45e"]
                         : ["#ef7d9a","#f7a8b8","#e8a04c","#7fb685","#b48ec9","#c08552"];
@@ -978,7 +1090,7 @@ function renderNextChunk(){
     ? `已加载 ${Math.min(99, Math.round(READ.chars / READ.totalChars * 100))}%`
     : "";
   if(!more && READ.totalChars > CHUNK_CHARS)
-    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎁 全文完 🎁":nyOn()?"🎆 全文完 🎊":cnyOn()?"🏮 全文完 🧧":spOn()?"🌸 全文完 🌿":"🐻 全文完 🐰"} ——</div>`);
+    $("content").insertAdjacentHTML("beforeend", `<div class="center" style="padding:30px 0">—— ${hwOn()?"🎃 全文完 🍬":xmOn()?"🎁 全文完 🎁":nyOn()?"🎆 全文完 🎊":vdOn()?"🦔 全文完 🐷":cnyOn()?"🏮 全文完 🧧":spOn()?"🌸 全文完 🌿":"🐻 全文完 🐰"} ——</div>`);
 }
 
 async function showReader(enc){
@@ -1053,21 +1165,43 @@ function trackRead(name){
 }
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 let fs = +(localStorage.getItem("bbfs")||18);
+let readerFont = localStorage.getItem("bbfont") === "serif" ? "serif" : "sans";
 function fontStep(d){ fs=Math.min(26,Math.max(14,fs+d)); localStorage.setItem("bbfs",fs); $("content").style.fontSize=fs+"px"; }
+function applyReaderFont(){
+  $("readView").classList.toggle("serif", readerFont === "serif");
+  $("fontSelect").value = readerFont;
+}
+function setReaderFont(value){
+  readerFont = value === "serif" ? "serif" : "sans";
+  localStorage.setItem("bbfont", readerFont);
+  applyReaderFont();
+}
 function applyNight(){
   let v = localStorage.getItem("bbnight");
   if(v === null) v = "0";  /* 皮肤默认日间；只有特别指定才默认夜间 */
   const on = v==="1";
+  const icon = on ? "☀️" : "🌙";
+  const label = on ? "切换到日间模式" : "切换到夜间模式";
   document.body.classList.toggle("night",on);
-  $("nightBtn").textContent = on ? "☀️" : "🌙";
+  [$("nightBtn"), $("readerNightBtn")].forEach(btn=>{
+    btn.textContent = icon;
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+  });
 }
-$("nightBtn").onclick = ()=>{ localStorage.setItem("bbnight", document.body.classList.contains("night")?"0":"1"); applyNight(); };
+function toggleNight(){
+  localStorage.setItem("bbnight", document.body.classList.contains("night")?"0":"1");
+  applyNight();
+}
+$("nightBtn").onclick = toggleNight;
+$("readerNightBtn").onclick = toggleNight;
 $("search").addEventListener("input", ()=>{ shownCount = PAGE_SIZE; renderList(); });
 window.addEventListener("hashchange", route);
 
 
 applyNight();
 applySkin();
+applyReaderFont();
 $("content").style.fontSize = fs+"px";
 loadAll();
 </script>
