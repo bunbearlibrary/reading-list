@@ -923,14 +923,14 @@ function renderList(){
     + (kw ? ` · 搜到 ${shown.length} 篇` : "");
   $("list").innerHTML = page.map(b=>{
     const kb = (b.size/1024).toFixed(0);
-    return `<div class="book" onclick="goRead('${encodeURIComponent(b.name)}')">
+    return `<div class="book" onclick="goRead('${encJS(b.name)}')">
       <div>${badgesOf(b)}</div>
       <div class="title">${esc(titleOf(b))}</div>
       ${b.m&&b.m.author?`<div class="author">作者：${esc(b.m.author)}</div>`:""}
       ${typeTagsOf(b)}
       <div class="meta">约 ${(kb/1.4).toFixed(0)} 千字 · ${kb} KB</div>
       <a class="dl" href="./${encodeURIComponent(b.name)}" download
-         onclick="event.stopPropagation();trackDL('${esc(b.name)}')">下载</a>
+         onclick="event.stopPropagation();trackDL(decodeURIComponent('${encJS(b.name)}'))">下载</a>
     </div>`;
   }).join("") || `<div class="center">🕳️ 书架空空如也<br>（或者没搜到呀）</div>`;
   const remain = shown.length - page.length;
@@ -949,6 +949,9 @@ function searchTag(t){
   shownCount = PAGE_SIZE;
   renderList();
 }
+
+/* 内联点击事件专用：英文单引号也要编码，避免文件名截断点击命令 */
+function encJS(s){ return encodeURIComponent(s).replace(/'/g,"%27"); }
 
 async function goRead(enc){ location.hash = "#/read/" + enc; }
 
@@ -1001,7 +1004,7 @@ function rollCardHTML(b, sameAuthor, streak){
     <div class="rmeta2">约 ${(kb/1.4).toFixed(0)} 千字 · ${kb} KB</div>
     ${note}
     <div class="rbtns">
-      <button class="dl2" onclick="rollGo('${encodeURIComponent(b.name)}')">就这本了</button>
+      <button class="dl2" onclick="rollGo('${encJS(b.name)}')">就这本了</button>
       <button class="rbtn" onclick="rollAgain()">再抽一次</button>
     </div>`;
 }
@@ -1113,8 +1116,8 @@ async function showReader(enc){
   if(b.size) meta.push("约 " + (b.size/1024/1.4).toFixed(0) + " 千字");
   $("rMeta").innerHTML = meta.join(" · ");
   $("rTags").innerHTML = badgesOf(b) + typeTagsOf(b)
-    + ` <a class="dl2" href="./${encodeURIComponent(name)}" download onclick="trackDL('${esc(name)}')">下载 TXT</a>`
-    + (b.epub ? ` <a class="dl2" href="./${encodeURIComponent(b.epub)}" download onclick="trackDL('${esc(b.epub)}')">下载 EPUB</a>` : "");
+    + ` <a class="dl2" href="./${encodeURIComponent(name)}" download onclick="trackDL(decodeURIComponent('${encJS(name)}'))">下载 TXT</a>`
+    + (b.epub ? ` <a class="dl2" href="./${encodeURIComponent(b.epub)}" download onclick="trackDL(decodeURIComponent('${encJS(b.epub)}'))">下载 EPUB</a>` : "");
   let rel = "";
   if(b.m && b.m.parent){
     const p = NAME2BOOK[b.m.parent];
